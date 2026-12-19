@@ -1,0 +1,13 @@
+{
+  "name": "defending-eu",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "defending.eu: static site for Karsten Meijer's PhD defence, RSVP via Google Apps Script",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "APPS_SCRIPT_URL=/mock-api node build.mjs && node scripts/serve.mjs",
+    "test": "node --test test/"
+  }
+}
