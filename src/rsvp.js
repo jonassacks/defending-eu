@@ -34,7 +34,7 @@
       '<h2 id="done-title">' + (declined ? 'Sorry to miss you' : 'Thank you, see you there') + '</h2>' +
       '<p class="lead">' + (declined ? 'We’ve noted that you can’t make it. Karsten will be sorry to miss you.' : 'We’ve saved your RSVP. You can open your personal link again to change it. You’ll join:') + '</p>' +
       (declined ? '' : '<ul class="chosen">' + c.map(function (p) { return '<li><span style="color:var(--cream)">' + esc(p.title) + '</span><span>' + esc(p.short) + '</span></li>'; }).join('') + '</ul>') +
-      (state.closed ? '' : '<p class="small">Plans changed? You can update your answer until ' + esc(LABEL) + '.</p>') +
+      (state.closed ? '' : '<p class="small">Plans changed? You can open your personal link again to update your answer' + (LABEL ? ' until ' + esc(LABEL) : '') + '.</p>') +
       '<div class="actions">' + (state.closed ? '' : '<button class="btn" type="button" id="edit">Change my answer</button>') + '<a class="btn light-ghost" href="/programme">See the programme</a></div></section>', '#done-title');
     var e = document.getElementById('edit'); if (e) e.onclick = function () { view = 'form'; render(); };
   }
@@ -49,7 +49,7 @@
     }).join('');
     show('<section class="panel" aria-labelledby="form-title">' +
       '<div class="banner">' + shield('#f3e9d0', 24, 29, 7) + '<span class="b-text"><span class="b-eyebrow">Your personal invitation</span><span class="b-line">This link is just for you. Please don’t forward it.</span></span></div>' +
-      '<div class="welcome"><h2 id="form-title">Welcome, ' + esc(s.name || 'guest') + '</h2><p>' + (closed ? 'The RSVP deadline has passed, so your answer can no longer be changed here.' : 'Tick every part of the day you’ll be there for. Parts shown in grey aren’t included in your invitation. You can come back and change your answer until ' + esc(LABEL) + '.') + '</p></div>' +
+      '<div class="welcome"><h2 id="form-title">Welcome, ' + esc(s.name || 'guest') + '</h2><p>' + (closed ? 'The RSVP deadline has passed, so your answer can no longer be changed here.' : 'Tick every part of the day you’ll be there for. Parts shown in grey aren’t included in your invitation. You can come back and change your answer' + (LABEL ? ' until ' + esc(LABEL) : ' at any time') + '.') + '</p></div>' +
       (closed ? '<p class="notice">To change your answer, please email <a href="mailto:' + esc(JONAS) + '">Jonas</a> or <a href="mailto:' + esc(DANIEL) + '">Daniel</a>.</p>' : '') +
       (error ? '<p class="notice" role="alert">' + esc(error) + '</p>' : '') +
       '<form id="rsvp-form" novalidate><fieldset class="parts"><legend>Which parts of the day will you join?</legend>' + rows + '</fieldset>' +

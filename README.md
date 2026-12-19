@@ -6,7 +6,7 @@ RSVPs go to a Google Sheet through a small Google Apps Script web app. No server
 ```
 src/pages.js      page templates          src/rsvp.js    browser script for /rsvp/<code>
 build.mjs         renders dist/           apps-script/   Code.gs (menu, emails) + Api.gs (RSVP endpoint)
-site.config.json  deadline label, placeholders, contact emails, Apps Script URL
+site.config.json  optional deadline label, placeholders, contact emails, Apps Script URL
 ```
 
 ## How /rsvp/<code> works on GitHub Pages
@@ -16,10 +16,10 @@ The script shows the generic "use your personal link" page for unknown codes and
 
 ## Setup, in order
 1. **Sheet + script.** Create the Sheet (tab `Guests`, headers A–P as in BRIEF.md §3). Extensions > Apps Script: add `Code.gs` and `Api.gs`.
-   Set `RSVP_DEADLINE` at the top of `Api.gs`. Reload the Sheet, run **defending.eu > Generate missing codes**.
+   Reload the Sheet, run **defending.eu > Generate missing codes**.
 2. **Deploy the API.** Deploy > New deployment > Web app > Execute as *Me* > Who has access *Anyone* > Deploy. Copy the `/exec` URL.
    (Anyone-access is required so guests can reach it. It only ever returns data for a valid 16-character code.)
-3. **Config.** Put that URL in `site.config.json` as `appsScriptUrl`, plus the deadline label, dress code, gift info, publisher/ISBN.
+3. **Config.** Put that URL in `site.config.json` as `appsScriptUrl`, plus dress code, gift info, publisher/ISBN.
 4. **GitHub.** Push to a repo, branch `main`. Settings > Pages > Source: **GitHub Actions**. The workflow tests, builds and deploys.
    Public repo is free; a private repo needs a paid GitHub plan for Pages. Nothing secret is in the repo either way.
 5. **Domain.** Settings > Pages > Custom domain `defending.eu` (the `CNAME` file is already built), tick *Enforce HTTPS* once the certificate is ready.

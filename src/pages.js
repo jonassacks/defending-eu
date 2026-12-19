@@ -103,7 +103,7 @@ export function homePage() {
 <div class="section-head"><h2 id="day-title">The day at a glance</h2><a class="text-link" href="/programme">Full programme »</a></div>
 <div class="cards">${cards}</div></section>
 <section class="wrap" style="padding-top:32px;padding-bottom:96px"><div class="cta">
-<div class="cta-left">${shield(84, { floating: true, label: false })}<div class="cta-text"><h2>Will you be there?</h2><p>Let us know which parts of the day you will join before ${esc(config.rsvpDeadlineLabel)}. Use the personal link in your invitation email.</p></div></div>
+<div class="cta-left">${shield(84, { floating: true, label: false })}<div class="cta-text"><h2>Will you be there?</h2><p>Let us know which parts of the day you will join${config.rsvpDeadlineLabel ? ` before ${esc(config.rsvpDeadlineLabel)}` : ''}. Use the personal link in your invitation email.</p></div></div>
 <a class="btn big" href="/rsvp">RSVP now</a></div></section>`;
   return layout({ title: 'Home · PhD defence Karsten Meijer', active: 'home', body, desc: 'Public PhD defence of Karsten Meijer, University of Amsterdam, Monday 1 March 2027.' });
 }
@@ -158,7 +158,7 @@ export function lookupPanel({ unknown = false } = {}) {
   return `<section class="panel" aria-labelledby="lookup-title">
 ${unknown ? '<p class="notice" role="alert">This link isn’t recognised. Please use the link from your invitation or ask Jonas or Daniel.</p>' : ''}
 <h2 id="lookup-title">Use your personal link</h2>
-<p class="lead">Every guest received a personal RSVP link in their invitation email. Open that link to see your invitation and let us know which parts of the day you’ll join. You can use the same link again to change your answer until ${esc(config.rsvpDeadlineLabel)}.</p>
+<p class="lead">Every guest received a personal RSVP link in their invitation email. Open that link to see your invitation and let us know which parts of the day you’ll join. You can use the same link again to change your answer${config.rsvpDeadlineLabel ? ` until ${esc(config.rsvpDeadlineLabel)}` : ''}.</p>
 <div class="helpbox"><b>Can’t find your invitation?</b><p>Ask one of the paranymphs and we’ll send your link again.</p>
 <div class="btn-row" style="gap:12px"><a class="btn ghost small" href="mailto:${esc(config.contactJonas)}">Email Jonas</a><a class="btn ghost small" href="mailto:${esc(config.contactDaniel)}">Email Daniel</a></div></div>
 <p class="privacy-line">${smallShield('#255b4f', 18, 22, 9)}<span>Your personal link only opens your own invitation. We don’t ask for any personal details, and your answers stay within the RSVP system.</span></p>

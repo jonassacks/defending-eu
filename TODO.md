@@ -3,7 +3,8 @@
 Last updated: 2026-12-19. Tick items off as they are done. Setup steps are in README.md.
 
 ## Needs a decision or input from Jonas
-- [ ] RSVP deadline (date for the label, ISO date/time for `RSVP_DEADLINE` in `apps-script/Api.gs`)
+- [x] RSVP deadline: removed for now (2026-12-19), there is no real deadline
+- [ ] Maybe later: put a deadline back. Set `RSVP_DEADLINE` (ISO date/time) at the top of `apps-script/Api.gs` and redeploy a new version, and set `rsvpDeadlineLabel` (e.g. "15 February 2027") in `site.config.json`. The form then turns read-only after that moment and the pages mention the date. The code for this is still in place, it is just switched off
 - [ ] Dress code text
 - [ ] Gift info text
 - [ ] Publisher / ISBN for the book page

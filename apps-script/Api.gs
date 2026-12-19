@@ -9,7 +9,7 @@
  * POST body (text/plain JSON) { code, action: 'accept'|'decline', parts: {defence:true,...}, dietary } -> same shape
  * Unknown or malformed codes always return { ok:false } (no hint whether a code exists).
  */
-var RSVP_DEADLINE = '';   // e.g. '2027-02-15T23:59:00+01:00'. Empty = no deadline. Single place to change it.
+var RSVP_DEADLINE = '';   // e.g. '2027-02-15T23:59:00+01:00'. Empty = no deadline (current setting). To add one later, also set rsvpDeadlineLabel in site.config.json.
 var PART_IDS = ['defence', 'reception', 'dinner', 'drinks'];
 var CODE_RE = /^[A-Za-z0-9]{16}$/;
 var API_COL = { name: 2, invite: 3, code: 7, status: 9 };   // invite = first of C..F; status..updated_at = I..O
