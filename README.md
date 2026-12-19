@@ -28,7 +28,7 @@ The script shows the generic "use your personal link" page for unknown codes and
    - `AAAA` `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
    - `CNAME` `www` → `<your-github-username>.github.io.`
    Check the current addresses in GitHub's docs ("Managing a custom domain for your GitHub Pages site") before saving.
-   Email at `@defending.eu` (jonas@, daniel@) needs separate MX records or forwards at TransIP.
+   Contact emails are plain Gmail/Workspace plus-addresses (see `site.config.json`), so no mail records are needed.
 7. Send a **Test send** from the Sheet menu, open the link, submit, check the row.
 
 ## Changing the API

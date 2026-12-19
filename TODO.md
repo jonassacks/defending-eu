@@ -17,7 +17,8 @@ Last updated: 2026-12-19. Tick items off as they are done. Setup steps are in RE
 - [ ] Put the URL in `site.config.json` (`appsScriptUrl`) and fill the other placeholders there
 - [ ] Create the GitHub repo, push, set Pages source to GitHub Actions, add custom domain `defending.eu`, enforce HTTPS
 - [ ] TransIP DNS: A/AAAA records for `@`, CNAME for `www` (exact values in README.md step 6; re-check against GitHub's docs first)
-- [ ] Email addresses `jonas@defending.eu` and `daniel@defending.eu`: MX records or forwards at TransIP (the site's "Email Jonas/Daniel" buttons use them)
+
+- [x] Contact emails decided: jonas+karsten@nativedsd.com and daniel.merkus+karsten@gmail.com (in `site.config.json`). No `@defending.eu` mailboxes needed
 
 ## To test once it is live
 - [ ] Real end-to-end RSVP against the real Sheet and Apps Script (the preview only used a local mock). Check columns I–O and re-opening the link
