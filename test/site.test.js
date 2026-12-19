@@ -53,3 +53,19 @@ test('Apps Script: dietary only with dinner, trimmed to 500, control chars remov
 test('Apps Script: code format', () => {
   assert.ok(api.CODE_RE.test('abcdEFGH23456789')); assert.ok(!api.CODE_RE.test('short')); assert.ok(!api.CODE_RE.test('abcdEFGH2345678!'));
 });
+
+function localLinks(html) { return [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('//')); }
+const FILES = ['index.html', 'programme/index.html', 'book/index.html', 'rsvp/index.html', '404.html'];
+
+test('base path: every local link is prefixed on the github.io project URL, and none on a custom domain', () => {
+  execFileSync('node', ['build.mjs'], { stdio: 'pipe', env: { ...process.env, BASE_PATH: '/defending-eu' } });
+  for (const f of FILES) {
+    const links = localLinks(read(f)); assert.ok(links.length > 5, f);
+    for (const u of links) assert.ok(u === '/defending-eu/' || u.startsWith('/defending-eu/'), `${f}: ${u}`);
+  }
+  assert.match(read('404.html'), /data-base="\/defending-eu"/);
+  assert.ok(!/url\(\//.test(readFileSync('dist/styles.css', 'utf8')), 'css font urls must be relative');
+  execFileSync('node', ['build.mjs'], { stdio: 'pipe', env: { ...process.env, BASE_PATH: '' } });
+  for (const f of FILES) for (const u of localLinks(read(f))) assert.ok(!u.startsWith('/defending-eu'), `${f}: ${u}`);
+  assert.match(read('404.html'), /data-base=""/);
+});

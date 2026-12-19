@@ -14,6 +14,10 @@ Pages serves `404.html` for any unknown path, so `/rsvp/<code>` loads that page.
 asks the Apps Script for that guest, and renders the form. (The browser therefore sees HTTP 404 for these URLs. That is expected and harmless.)
 The script shows the generic "use your personal link" page for unknown codes and for every other missing URL.
 
+## Where the site is served from
+- **Now (build phase):** `https://jonassacks.github.io/defending-eu/`. `site.config.json` has `"basePath": "/defending-eu"`, so every link, image and the RSVP script account for the subfolder.
+- **Later (go-live on defending.eu):** set `"basePath": ""` in `site.config.json`, push, then add the custom domain in Settings > Pages (DNS steps below). Do both in the same week: with an empty `basePath` the github.io URL stops looking right.
+
 ## Setup, in order
 1. **Sheet + script.** Create the Sheet (tab `Guests`, headers A–P as in BRIEF.md §3). Extensions > Apps Script: add `Code.gs` and `Api.gs`.
    Reload the Sheet, run **defending.eu > Generate missing codes**.

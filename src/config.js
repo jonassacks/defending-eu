@@ -1,6 +1,7 @@
 // Non-secret site settings live in site.config.json (committed). No secrets anywhere in this repo.
 import { readFileSync } from 'node:fs';
 export const config = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
+if (process.env.BASE_PATH !== undefined) config.basePath = process.env.BASE_PATH; // tests
 if (process.env.APPS_SCRIPT_URL) config.appsScriptUrl = process.env.APPS_SCRIPT_URL; // local testing only
 
 export const PARTS = [

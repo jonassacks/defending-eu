@@ -12,6 +12,11 @@ Last updated: 2026-12-19. Tick items off as they are done. Setup steps are in RE
 - [ ] Reminder timing (`REMINDER_AFTER_DAYS` in `Code.gs`, now 7) and wording of the invitation email (`Template` tab or `DEFAULT_BODY`)
 - [ ] Confirm the programme details on the pages (times, venues, "ten-minute walk", "doors close once the committee enters")
 
+## Go-live switch (when DNS is ready)
+- [ ] In `site.config.json` set `"basePath": ""` (currently `/defending-eu` so the github.io preview works), push and let the deploy finish
+- [ ] Repo Settings > Pages: custom domain `defending.eu`, tick Enforce HTTPS once the certificate is ready
+- [ ] Check https://defending.eu/ loads styled and a test `/rsvp/<code>` link works; after that the github.io address redirects to the domain
+
 ## To set up (needs Jonas's accounts)
 - [ ] Create the Google Sheet (tab `Guests`, headers A–P per BRIEF.md §3) and add `Code.gs` + `Api.gs` in Apps Script
 - [ ] Run "Generate missing codes", then deploy `Api.gs` as a Web app (Execute as Me, access Anyone) and copy the `/exec` URL

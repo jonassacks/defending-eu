@@ -1,9 +1,11 @@
 // Local stand-in for GitHub Pages: static files, directory index, 404.html fallback.
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 const ROOT = new URL('../dist/', import.meta.url).pathname.replace(/%20/g, ' ');
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const BASE = process.env.BASE_PATH ?? JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8')).basePath ?? '';
 const port = Number(process.env.PORT || 3111);
 // Mock of the Apps Script API (same protocol) so the RSVP flow can be tried locally. Not deployed.
 const G = { abcdEFGH23456789: { name: 'Anna', invite: { defence: true, reception: true, dinner: false, drinks: false } },
@@ -27,7 +29,9 @@ async function mock(req, res, url) {
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/mock-api') return mock(req, res, url);
-  const p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  let raw = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (BASE) { if (raw === BASE) { res.writeHead(301, { location: BASE + '/' }); return res.end(); } if (!raw.startsWith(BASE + '/')) { res.writeHead(404); return res.end('Not found (outside base path ' + BASE + ')'); } raw = raw.slice(BASE.length); }
+  const p = normalize(raw);
   let file = join(ROOT, p);
   try { if ((await stat(file)).isDirectory()) file = join(file, 'index.html'); await stat(file); }
   catch { res.writeHead(404, { 'content-type': MIME['.html'] }); return res.end(await readFile(join(ROOT, '404.html'))); }

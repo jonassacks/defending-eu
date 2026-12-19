@@ -55,8 +55,11 @@ function footer() {
 </div></footer>`;
 }
 
+// Prefix root-relative links with the site's base path ("" on defending.eu, "/defending-eu" on the github.io project URL).
+const withBase = (html) => (config.basePath ? html.replace(/(href|src)="\/(?!\/)/g, `$1="${config.basePath}/`) : html);
+
 export function layout({ title, active, body, noindex = false, desc = '', rsvpApp = false }) {
-  return `<!doctype html>
+  return withBase(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
@@ -73,7 +76,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 ${nav(active)}
 <main id="main">${body}</main>
 ${footer()}
-</body></html>`;
+</body></html>`);
 }
 
 /* ---------- pages ---------- */
@@ -176,6 +179,7 @@ export function rsvpLookupPage() {
 export function rsvpAppPage() {
   const data = {
     'data-api': config.appsScriptUrl,
+    'data-base': config.basePath || '',
     'data-parts': JSON.stringify(PARTS),
     'data-deadline': config.rsvpDeadlineLabel,
     'data-jonas': config.contactJonas,

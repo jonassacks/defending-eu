@@ -3,13 +3,14 @@
 (function () {
   var app = document.getElementById('app');
   if (!app) return;
-  var API = app.dataset.api, LABEL = app.dataset.deadline, JONAS = app.dataset.jonas, DANIEL = app.dataset.daniel;
+  var BASE = app.dataset.base || '', API = app.dataset.api, LABEL = app.dataset.deadline, JONAS = app.dataset.jonas, DANIEL = app.dataset.daniel;
   var PARTS = JSON.parse(app.dataset.parts);
   var tpl = function (id) { return document.getElementById(id).innerHTML; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var shield = function (c, w, h, sw) { return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 100 120" aria-hidden="true" style="color:' + c + ';flex-shrink:0"><path d="M50 4 L92 15 L92 55 C92 85 73 105 50 116 C27 105 8 85 8 55 L8 15 Z" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linejoin="round"/></svg>'; };
 
-  var m = location.pathname.match(/^\/rsvp\/([A-Za-z0-9]{16})\/?$/);
+  var path = location.pathname.indexOf(BASE + '/') === 0 ? location.pathname.slice(BASE.length) : location.pathname;
+  var m = path.match(/^\/rsvp\/([A-Za-z0-9]{16})\/?$/);
   var code = m && m[1];
   var state = null, view = 'form';
 
@@ -35,7 +36,7 @@
       '<p class="lead">' + (declined ? 'We’ve noted that you can’t make it. Karsten will be sorry to miss you.' : 'We’ve saved your RSVP. You can open your personal link again to change it. You’ll join:') + '</p>' +
       (declined ? '' : '<ul class="chosen">' + c.map(function (p) { return '<li><span style="color:var(--cream)">' + esc(p.title) + '</span><span>' + esc(p.short) + '</span></li>'; }).join('') + '</ul>') +
       (state.closed ? '' : '<p class="small">Plans changed? You can open your personal link again to update your answer' + (LABEL ? ' until ' + esc(LABEL) : '') + '.</p>') +
-      '<div class="actions">' + (state.closed ? '' : '<button class="btn" type="button" id="edit">Change my answer</button>') + '<a class="btn light-ghost" href="/programme">See the programme</a></div></section>', '#done-title');
+      '<div class="actions">' + (state.closed ? '' : '<button class="btn" type="button" id="edit">Change my answer</button>') + '<a class="btn light-ghost" href="' + BASE + '/programme">See the programme</a></div></section>', '#done-title');
     var e = document.getElementById('edit'); if (e) e.onclick = function () { view = 'form'; render(); };
   }
 
@@ -94,7 +95,7 @@
       .catch(function () { failure('We couldn’t reach the RSVP system.', load); });
   }
 
-  if (!/^\/rsvp\//.test(location.pathname)) return notFound();
+  if (!/^\/rsvp\//.test(path)) return notFound();
   if (!code) return unknown();
   load();
 })();
