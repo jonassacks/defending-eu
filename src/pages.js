@@ -3,16 +3,18 @@ import { config, PARTS } from './config.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Emblem: shield with the arched window and the two cones from the cover (Magritte). One colour (currentColor).
+// Emblem: shield around the arched window of the cover, with sky, trees and the two cones (Magritte).
 const SHIELD_PATH = 'M50 4 L92 15 L92 55 C92 85 73 105 50 116 C27 105 8 85 8 55 L8 15 Z';
+const WINDOW = 'M29 84 V46 A21 21 0 0 1 71 46 V84 Z';
+let shieldN = 0;
 export function shield(size, { floating = false, label = true } = {}) {
+  const id = `sh${++shieldN}`;
   const w = Math.round((size * 100) / 120);
-  const small = size < 48;
-  const sw = small ? 5 : 2.5, inner = small ? 3.2 : 1.6;
+  const sw = size < 48 ? 5 : 2.5;
   const shadow = floating
     ? `<span class="shield-shadow" aria-hidden="true" style="width:${Math.round(w * 0.7)}px;height:${Math.max(4, Math.round(size * 0.06))}px;filter:blur(${Math.max(2, Math.round(size * 0.04))}px);margin-top:${Math.round(size * 0.18)}px"></span>`
     : '';
-  return `<span class="shield-wrap${floating ? ' float' : ''}"><svg class="shield" viewBox="0 0 100 120" width="${w}" height="${size}" ${label ? 'role="img" aria-label="Shield with an arched window and two cones"' : 'aria-hidden="true"'}><path d="${SHIELD_PATH}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round"/><path d="M29 84 V46 A21 21 0 0 1 71 46 V84 Z" fill="none" stroke="currentColor" stroke-width="${inner}" stroke-linejoin="round"/><path d="M40 40 L47 68 V84 H33 V68 Z" fill="currentColor"/><path d="M60 46 L67 84 H53 Z" fill="currentColor"/></svg>${shadow}</span>`;
+  return `<span class="shield-wrap${floating ? ' float' : ''}"><svg class="shield" viewBox="0 0 100 120" width="${w}" height="${size}" ${label ? 'role="img" aria-label="Shield with an arched window onto a sky, trees and two cones"' : 'aria-hidden="true"'}><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93c7"/><stop offset="1" stop-color="#cfdcee"/></linearGradient><clipPath id="${id}c"><path d="${WINDOW}"/></clipPath></defs><path d="${SHIELD_PATH}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round"/><g clip-path="url(#${id}c)"><rect x="29" y="20" width="42" height="64" fill="url(#${id})"/><rect x="29" y="74" width="42" height="10" fill="#255B4F"/><path d="M40 40 L47 68 V84 H33 V68 Z" fill="#46587c"/><path d="M60 47 L67 84 H53 Z" fill="#7d8eaf"/></g></svg>${shadow}</span>`;
 }
 
 const smallShield = (color, w, h, sw) => `<svg width="${w}" height="${h}" viewBox="0 0 100 120" aria-hidden="true" style="color:${color};flex-shrink:0"><path d="M50 4 L92 15 L92 55 C92 85 73 105 50 116 C27 105 8 85 8 55 L8 15 Z" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round"/></svg>`;
